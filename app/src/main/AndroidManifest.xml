@@ -1,0 +1,162 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    package="com.pudim.pnetplus">
+
+    <!-- ============================================================
+         Permissões
+         ============================================================ -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
+    <uses-permission android:name="android.permission.READ_PHONE_STATE" />
+
+    <!-- Notificação em primeiro plano do túnel -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK" />
+    <!-- TODO: revisar junto com o foregroundServiceType do MainService (ver observação) -->
+
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
+    <uses-permission android:name="android.permission.VIBRATE" />
+    <uses-permission android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS" />
+    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
+
+    <!-- Só tem efeito até API 29 (scoped storage obrigatório da API 30 em diante) -->
+    <uses-permission
+        android:name="android.permission.WRITE_EXTERNAL_STORAGE"
+        android:maxSdkVersion="28" />
+
+    <application
+        android:name="com.pudim.pnetplus.MainApp"
+        android:allowBackup="true"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:theme="@style/Pudinficado"
+        android:resizeableActivity="true"
+        android:networkSecurityConfig="@xml/network_security_config"
+        android:requestLegacyExternalStorage="true"
+        android:supportsRtl="true">
+
+        <!-- ========================================================
+             Atividades
+             ======================================================== -->
+        <activity
+            android:name=".MainActivity"
+            android:windowSoftInputMode="adjustPan"
+            android:exported="true"
+            tools:targetApi="26">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <activity android:name=".errors" />
+
+        <activity
+            android:name=".WebViewActivity"
+            android:theme="@style/Pudinficado"
+            android:windowSoftInputMode="adjustPan"
+            android:parentActivityName=".MainActivity" />
+
+        <activity
+            android:name="com.me.dawson.proxyserver.ui.ProxySettings"
+            android:theme="@style/Pudinficado"
+            android:parentActivityName="com.pudim.pnetplus.MainActivity"
+            tools:targetApi="26" />
+
+        <activity
+            android:name="com.ultrasshservice.LaunchVpn"
+            android:autoRemoveFromRecents="true"
+            android:exported="false"
+            android:excludeFromRecents="true"
+            android:taskAffinity="com.ultrasshservice.LaunchVPN"
+            android:theme="@style/AppThemeLogin">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name="com.ultrasshservice.util.DummyActivity"
+            android:allowTaskReparenting="true"
+            android:alwaysRetainTaskState="false"
+            android:clearTaskOnLaunch="true"
+            android:excludeFromRecents="true"
+            android:exported="true"
+            android:finishOnTaskLaunch="true"
+            android:noHistory="true"
+            android:stateNotNeeded="true"
+            android:theme="@android:style/Theme.Translucent" />
+
+        <!-- ========================================================
+             Receivers
+             ======================================================== -->
+        <!--
+             exported=false: este receiver só é acionado por PendingIntents
+             criados dentro do próprio app (botões da notificação). As actions
+             abaixo foram corrigidas para bater com as constantes reais em
+             MainReceiver.java (ACTION_SERVICE_STOP / ACTION_SERVICE_RESTART);
+             antes declaravam strings namespaced que nunca eram usadas de fato.
+        -->
+        <receiver
+            android:name="com.ultrasshservice.MainReceiver"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="sshtunnelservicestop" />
+                <action android:name="sshTunnelServiceRestsrt" />
+            </intent-filter>
+        </receiver>
+
+        <!-- ========================================================
+             Serviços
+             ======================================================== -->
+        <service android:name="com.me.dawson.proxyserver.ui.ProxyService" />
+
+        <service
+            android:name="com.ultrasshservice.tunnel.vpn.TunnelVpnService"
+            android:exported="false"
+            android:permission="android.permission.BIND_VPN_SERVICE"
+            tools:targetApi="34">
+            <intent-filter>
+                <action android:name="android.net.VpnService" />
+            </intent-filter>
+        </service>
+
+        <!--
+             ATENÇÃO: foregroundServiceType="mediaPlayback" não reflete o que
+             este serviço faz (túnel SSH/VPN). Isso é motivo comum de rejeição
+             na revisão da Play Store desde que o tipo de foreground service
+             passou a ser fiscalizado. Considerar "specialUse" com a property
+             PROPERTY_SPECIAL_USE_FGS_SUBTYPE justificando o uso — não alterei
+             sozinho porque a justificativa textual é uma decisão de produto.
+        -->
+        <service
+            android:name="com.ultrasshservice.MainService"
+            android:label="@string/app_name"
+            android:foregroundServiceType="mediaPlayback"
+            android:stopWithTask="false"
+            android:exported="false"
+            tools:targetApi="34" />
+
+        <service
+            android:name=".QuickSettingsTileService"
+            android:exported="true"
+            android:permission="android.permission.BIND_QUICK_SETTINGS_TILE"
+            tools:targetApi="26">
+            <intent-filter>
+                <action android:name="android.service.quicksettings.action.QS_TILE" />
+            </intent-filter>
+        </service>
+
+        <!-- ========================================================
+             Bibliotecas
+             ======================================================== -->
+        <uses-library
+            android:name="org.apache.http.legacy"
+            android:required="false" />
+
+    </application>
+
+</manifest>

@@ -1,0 +1,44 @@
+[
+  {
+    "artifactId": "cardview",
+    "excludes": [],
+    "groupId": "androidx.cardview",
+    "versionName": "1.0.0"
+  },
+  {
+    "artifactId": "appcompat",
+    "excludes": [],
+    "groupId": "androidx.appcompat",
+    "versionName": "1.0.0"
+  },
+  {
+    "artifactId": "preference",
+    "excludes": [],
+    "groupId": "androidx.preference",
+    "versionName": "1.0.0"
+  },
+  {
+    "artifactId": "material",
+    "excludes": [],
+    "groupId": "com.google.android.material",
+    "versionName": "1.0.0"
+  },
+  {
+    "artifactId": "constraintlayout",
+    "excludes": [],
+    "groupId": "androidx.constraintlayout",
+    "versionName": "1.1.3"
+  },
+  {
+    "artifactId": "jbcrypt",
+    "excludes": [],
+    "groupId": "org.connectbot.jbcrypt",
+    "versionName": "1.0.0"
+  },
+  {
+    "artifactId": "legacy-support-v4",
+    "excludes": [],
+    "groupId": "androidx.legacy",
+    "versionName": "1.0.0"
+  }
+]

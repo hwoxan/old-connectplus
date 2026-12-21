@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+
+    <color name="white">#ffffff</color>
+
+
+    <color name="colorText">#ffffff</color>
+    <color name="colorSecondaryBackground">#FFFFFF</color>
+
+
+    <!-- [ BLUE GRAY - 800 ] -->
+    <color name="colorPrimary">#37474F</color> <!-- [ BLUE GRAY - 800 ] -->
+    <!-- [ BLUE GRAY - 100 ] -->
+    <color name="colorAccent">#0beced</color> <!-- [ BLUE GRAY - 300 ] -->
+
+    <!--
+    <color name="colorButtonNormal">#19C1B2</color>
+    <color name="colorSwitchThumbNormal">#19C1B2</color>
+    <color name="navigationBarColor">@color/colorPrimaryDark</color>
+    -->
+
+</resources>

@@ -1,0 +1,85 @@
+{
+  "Version":"0",
+  "Update":"",
+  "UdpPort":"7300",
+  "Sms":"https://raw.githubusercontent.com/hwoxan/connectplus/refs/heads/main/sms",
+  "UpdateApk":"https://github.com/hwoxan/pnetplus/releases/download/v1.0.4/PnetPlus-LN-1.0.4.apk",
+  "Contato":"https://t.me/pudim",
+  "Site":"https://www.speedtest.net",
+  "Servers": [
+       {
+         "Name":"SERVIDOR ORACLE",
+         "ColorName":"#000000",
+         "Description":"AI QUE TUDO",
+         "ColorDescription": "#000000",
+         "TYPE":"premium",
+         "FLAG":"https://telegra.ph/file/8287cf5cecc876001e0b9.png",
+         "ServerIP":"br1.amvoxnet.shop",
+         "ServerPort":"22",
+         "SSLPort":"443",
+         "CheckUser":"http://134.65.19.83:5000/checkUser",
+         "USER":"Pudimi",
+         "PASS":"Pudimi",
+         "Color":"#ffffff"
+      },
+      {
+         "Name":"SERVIDOR SSL 2",
+         "ColorName":"#000000",
+         "Description":"AI QUE TUDO",
+         "ColorDescription": "#000000",
+         "TYPE":"premium",
+         "FLAG":"https://telegra.ph/file/8287cf5cecc876001e0b9.png",
+         "ServerIP":"162.247.241.4",
+         "ServerPort":"443",
+         "SSLPort":"443",
+         "CheckUser":"http://134.65.19.83:5000/checkUser",
+         "USER":"Pudimi",
+         "PASS":"Pudimi",
+         "Color":"#ffffff"
+      }
+  ],
+"Networks": [
+        {
+         "Name": "TIM SSH 06",
+         "ColorName": "#ffffff",
+         "Description": "CloudFlont 02",
+         "ColorDescription": "#ffffff",
+         "FLAG":"https://telegra.ph/file/02b0f511eaaaa1d2d467a.png",
+         "Payload":"GET / HTTP/1.1[crlf]Host: bounce.mail.planos.tim.com.br[lf] [lf]GET / HTTP/1.1[lf]Host: dfg8037cu4gaz.cloudfront.net[lf]Connection: Upgrade[lf]Upgrade: Websocket[lf][lf]",
+         "ProxyIP":"bounce.mail.planos.tim.com.br",
+         "ProxyPort":"80",
+         "SNI":"",
+         "TlsIP":"",
+         "Color": "#0000ff",
+         "Info":"Proxy"
+        },
+        {
+         "Name": "TIM SSH 06",
+         "ColorName": "#ffffff",
+         "Description": "CloudFlont 02",
+         "ColorDescription": "#ffffff",
+         "FLAG":"https://telegra.ph/file/02b0f511eaaaa1d2d467a.png",
+         "Payload":"GET / HTTP/1.1[crlf]Host: bounce.mail.planos.tim.com.br[lf] [lf]GET / HTTP/1.1[lf]Host: dfg8037cu4gaz.cloudfront.net[lf]Connection: Upgrade[lf]Upgrade: Websocket[lf][lf]",
+         "ProxyIP":"",
+         "ProxyPort":"",
+         "SNI":"",
+         "TlsIP":"",
+         "Color": "#0000ff",
+         "Info":"Direct"
+        },
+        {
+         "Name": "T SSL",
+         "ColorName": "#ffffff",
+         "Description": "Teste App",
+         "ColorDescription": "#ffffff",
+         "FLAG":"https://telegra.ph/file/02b0f511eaaaa1d2d467a.png",
+         "Payload":"GET /app8 HTTP/1.1[lf]Host: ln.centraldacdn.com[lf]Upgrade: websocket[lf][lf]",
+         "ProxyIP":"162.247.241.4",
+         "ProxyPort":"443",
+         "SNI":"ln.centraldacdn.com",
+         "TlsIP":"162.247.241.4",
+         "Color": "#0000ff",
+         "Info":"Tlsws"
+        }
+  ]
+}

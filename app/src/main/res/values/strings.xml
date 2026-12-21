@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">ConnectPlus</string>
+    <string name="atualizado">Você está na versão mais recente</string>
+    <string name="procurando">Procurando por atualizações</string>
+    <string name="voc_tem_certeza_que_deseja_sair">Você tem certeza que deseja sair?</string>
+    <string name="minimize">MINIMIZAR</string>
+    <string name="sair">SAIR</string>
+    <string name="proxy_on">COMPARTILHAMENTO ATIVADO!</string>
+    <string name="proxy_off">ATIVAR O COMPARTILHAMENTO DE INTERNET?</string>
+    <string name="service_text">COMPARTILHAMENTO DE INTERNET ATIVADO</string>
+    <string name="attention">Atenção</string>
+    <string name="log_server_banner">Mensagem do servidor:</string>
+    <string name="log_conection_lost">Conexão Perdida</string>
+    <string name="start">INICIAR</string>
+    <string name="stop">PARAR</string>
+    <string name="reconnect">RECONECTAR</string>
+    <string name="stopping_service_ssh">Parando serviço SSH</string>
+    <string name="starting_service_ssh">Iniciando serviço SSH</string>
+    <string name="channel_name_background">Estatísticas de conexão</string>
+    <string name="channel_description_background">Estatísticas em andamento da conexão estabelecida do Socket Injector Tunnel</string>
+    <string name="channel_name_status">Alteração de status da conexão</string>
+    <string name="channel_description_status">Alterações de status da conexão do Socket Injector Tunnel (Conectando, autenticando, …)</string>
+    <string name="channel_name_userreq">Interação do usuário necessária</string>
+    <string name="channel_description_userreq">A conexão do Socket Injector Tunnel requer uma entrada do usuário, como autenticação de dois fatores</string>
+    <string name="state_starting">Iniciando</string>
+    <string name="state_connecting">Conectando</string>
+    <string name="state_auth">Autenticando</string>
+    <string name="state_auth_success">Autenticado com senha</string>
+    <string name="state_get_config">Obtendo configuração do cliente</string>
+    <string name="state_assign_ip">Atribuindo endereços IP</string>
+    <string name="state_add_routes">Adicionando rotas</string>
+    <string name="state_connected">CONECTADO</string>
+    <string name="state_disconnected">DESCONECTADO</string>
+    <string name="state_reconnecting">RECONECTANDO</string>
+    <string name="state_stopping">PARANDO</string>
+    <string name="state_noprocess">Não em execução</string>
+    <string name="state_resolve">Resolvendo nomes de host</string>
+    <string name="state_tcp_connect">Conectando (TCP)</string>
+    <string name="state_nonetwork">Procurando rede</string>
+    <string name="state_auth_pending">Aguardando autenticação</string>
+    <string name="state_user_vpn_permission" translatable="false">Aguardando permissão do usuário para usar a API de VPN</string>
+    <string name="state_user_vpn_password_cancelled" translatable="false">Diálogo de entrada de senha de VPN cancelado</string>
+    <string name="state_user_vpn_permission_cancelled" translatable="false">Diálogo de permissão da API de VPN cancelado</string>
+    <string name="unknown_state">Status desconhecido</string>
+    <string name="nought_alwayson_warning"><![CDATA[Se você não recebeu uma caixa de diálogo de confirmação de VPN, você tem a opção "Sempre ligado" ativada para outro aplicativo. Nesse caso, apenas esse aplicativo tem permissão para se conectar a uma VPN. Verifique em Configurações-> Redes mais… -> VPNS]]></string>
+    <string name="no_vpn_support_image">Sua imagem não suporta a API VPNService, desculpe :(</string>
+    <string name="mobile_info">%3$s | %1$s (%2$s) | %5$s | API %4$d</string>
+    <string name="app_mobile_info">Versão: %1$s %2$s</string>
+    <string name="error_empty_payload">O payload não pode estar vazio</string>
+    <string name="error_empty_settings">Configure corretamente para iniciar</string>
+    <string name="error_proxy_invalid">Proxy inválido</string>
+    <string name="error_server_ip_invalid">Servidor/IP inválido</string>
+    <string name="error_vpn_sniffer_detected">Outro aplicativo VPN em execução foi detectado, pare-o antes</string>
+    <string name="open_with">abrir com</string>
+    <string name="error_proxy_invalid_port">Porta inválida</string>
+    <string name="autenticando">AUTENTICANDO</string>
+    <string name="conectando">CONECTANDO</string>
+    <string name="falha_na_autenticacao">Falha na autenticação</string>
+    <string name="sem_internet">Sem Internet</string>
+    <string name="indisponivel">Indisponível</string>
+    <string name="updateapk">UpdatePlus.apk</string>
+</resources>
